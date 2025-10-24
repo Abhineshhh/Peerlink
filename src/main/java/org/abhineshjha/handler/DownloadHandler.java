@@ -107,6 +107,9 @@ public class DownloadHandler implements HttpHandler {
                             os.write(buffer, 0, bytesRead);
                         }
                     }
+                    
+                    fileSharer.cleanupAfterDownload(port);
+                    
                 } finally {
                     // Always delete temp file
                     if (tempFile.exists()) {

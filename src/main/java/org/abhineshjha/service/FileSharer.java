@@ -68,6 +68,32 @@ public class FileSharer {
         return null;
     }
     
+    // Get file path for a given port
+    public String getFilePath(int port) {
+        return availableFiles.get(port);
+    }
+    
+    // Cleanup file after successful download
+    public void cleanupAfterDownload(int port) {
+        String filePath = availableFiles.get(port);
+        if (filePath != null) {
+            // Delete the physical file
+            File file = new File(filePath);
+            if (file.exists()) {
+                if (file.delete()) {
+                    System.out.println("File deleted after download: " + file.getName());
+                } else {
+                    System.err.println("Failed to delete file: " + file.getName());
+                }
+            }
+            
+            // Remove from maps
+            availableFiles.remove(port);
+            accessTokens.remove(port);
+            System.out.println("Cleaned up port " + port + " and associated token");
+        }
+    }
+    
     public void startFileServer(int port){
         String filePath = availableFiles.get(port);
         if(filePath == null){
